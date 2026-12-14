@@ -1,0 +1,2082 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; connect-src 'none';" />
+  <title>PDF Compresor Mas Jar — Gratis Tanpa Batas</title>
+  <meta name="description" content="PDF Compresor Mas Jar: kompres file PDF secara nyata langsung di browser. Gratis tanpa batas, 100% lokal & aman untuk dokumen kantor." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f172a' stroke-width='2'><path d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/><polyline points='14 2 14 8 20 8'/></svg>" />
+  <style>
+    :root {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #64748b;
+      --primary: #0f172a;
+      --primary-foreground: #ffffff;
+      --secondary: #f1f5f9;
+      --secondary-foreground: #334155;
+      --success: #15803d;
+      --warning: #b45309;
+      --error: #dc2626;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0b0f19;
+        --card: #111827;
+        --border: #1f2937;
+        --foreground: #f8fafc;
+        --muted-foreground: #94a3b8;
+        --primary: #3b82f6;
+        --primary-foreground: #ffffff;
+        --secondary: #1e293b;
+        --secondary-foreground: #cbd5e1;
+        --success: #4ade80;
+        --warning: #fbbf24;
+        --error: #f87171;
+      }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--background);
+      color: var(--foreground);
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    button { font: inherit; color: inherit; background: none; border: none; padding: 0; }
+    .hidden { display: none !important; }
+    .container { max-width: 48rem; margin: 0 auto; padding: 2.5rem 1.25rem; }
+    @media (min-width: 640px) { .container { padding: 3rem 1.5rem; } }
+
+    .header {
+      margin-bottom: 2rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    @media (min-width: 640px) {
+      .header { flex-direction: row; align-items: flex-end; justify-content: space-between; }
+    }
+    .brand-row { display: flex; align-items: center; gap: 0.625rem; margin-bottom: 0.375rem; }
+    .brand-icon {
+      width: 2rem; height: 2rem; border-radius: 0.5rem;
+      background: var(--primary); color: var(--primary-foreground);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    h1 { margin: 0; font-size: 1.375rem; font-weight: 600; letter-spacing: -0.02em; }
+    @media (min-width: 640px) { h1 { font-size: 1.5rem; } }
+    .subtitle { margin: 0; font-size: 0.875rem; color: var(--muted-foreground); }
+    .privacy-badge {
+      display: flex; align-items: center; gap: 0.5rem;
+      font-size: 0.75rem; color: var(--muted-foreground);
+    }
+
+    main { display: flex; flex-direction: column; gap: 1.25rem; }
+    .card {
+      border-radius: 1rem;
+      border: 1px solid var(--border);
+      background: var(--card);
+    }
+
+    .error-banner {
+      border-radius: 0.75rem;
+      border: 1px solid var(--error);
+      background: var(--card);
+      padding: 1rem;
+      display: flex; align-items: flex-start; gap: 0.75rem;
+    }
+    .error-title { margin: 0; font-size: 0.875rem; font-weight: 600; }
+    .error-msg { margin: 0.125rem 0 0; font-size: 0.75rem; color: var(--muted-foreground); }
+    .dismiss-btn { font-size: 0.75rem; color: var(--muted-foreground); padding: 0.25rem 0.5rem; cursor: pointer; }
+    .dismiss-btn:hover { color: var(--foreground); }
+
+    .dropzone {
+      border-radius: 1rem;
+      border: 2px dashed var(--border);
+      background: var(--card);
+      padding: 3rem 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 150ms ease, background-color 150ms ease, transform 150ms ease;
+    }
+    @media (min-width: 640px) { .dropzone { padding: 4rem 1.5rem; } }
+    .dropzone:hover, .dropzone:focus-visible { border-color: var(--primary); outline: none; }
+    .dropzone-active {
+      border-color: var(--primary) !important;
+      background-color: color-mix(in srgb, var(--primary) 8%, var(--card)) !important;
+      transform: scale(1.005);
+    }
+    .drop-icon {
+      width: 3.5rem; height: 3.5rem; margin: 0 auto 1rem;
+      border-radius: 1rem; background: var(--secondary); color: var(--foreground);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .drop-title { margin: 0 0 0.25rem; font-size: 1.125rem; font-weight: 600; }
+    .drop-sub { margin: 0 0 1.5rem; font-size: 0.875rem; color: var(--muted-foreground); }
+    .drop-hint { margin: 1.25rem 0 0; font-size: 0.75rem; color: var(--muted-foreground); }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      padding: 0.625rem 1.25rem; border-radius: 0.75rem;
+      background: var(--primary); color: var(--primary-foreground);
+      font-size: 0.875rem; font-weight: 600; cursor: pointer;
+      transition: opacity 150ms ease, transform 120ms ease;
+    }
+    .btn-primary:hover { opacity: 0.92; }
+    .btn-primary:active { transform: scale(0.99); }
+    .btn-full { width: 100%; padding: 0.875rem 1.25rem; font-size: 0.95rem; }
+    .btn-secondary {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0.75rem 1rem; border-radius: 0.75rem;
+      border: 1px solid var(--border); background: var(--card);
+      font-size: 0.875rem; font-weight: 500; cursor: pointer;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+    .btn-secondary:hover { background: var(--secondary); }
+    .btn-muted { color: var(--muted-foreground); }
+    .btn-muted:hover { color: var(--foreground); }
+    .btn-small {
+      padding: 0.375rem 0.75rem; border-radius: 0.5rem; font-size: 0.75rem;
+      border: 1px solid var(--border); color: var(--muted-foreground); cursor: pointer;
+      flex-shrink: 0; align-self: flex-start;
+    }
+    @media (min-width: 640px) { .btn-small { align-self: center; } }
+    .btn-small:hover { color: var(--foreground); background: var(--secondary); }
+
+    .analyzing { padding: 2rem 1.5rem; text-align: center; }
+    .spinner {
+      width: 2.5rem; height: 2.5rem; margin: 0 auto 0.75rem;
+      border-radius: 9999px; border: 2px solid var(--border); border-top-color: var(--primary);
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .stack { display: flex; flex-direction: column; gap: 1.25rem; }
+    .file-card {
+      padding: 1.125rem 1.25rem;
+      display: flex; flex-direction: column; gap: 1rem;
+    }
+    @media (min-width: 640px) {
+      .file-card { flex-direction: row; align-items: center; justify-content: space-between; }
+    }
+    .file-left { display: flex; align-items: center; gap: 0.875rem; min-width: 0; }
+    .pdf-badge {
+      width: 2.75rem; height: 2.75rem; border-radius: 0.75rem;
+      background: var(--secondary); display: flex; align-items: center; justify-content: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.75rem; font-weight: 700; flex-shrink: 0;
+    }
+    .min-w-0 { min-width: 0; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .file-name { margin: 0; font-size: 0.95rem; font-weight: 600; }
+    .file-meta {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.625rem;
+      margin-top: 0.25rem; font-size: 0.75rem; color: var(--muted-foreground);
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
+
+    .section-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.75rem; }
+    .section-head h2 { margin: 0; font-size: 0.875rem; font-weight: 600; }
+    .section-head span { font-size: 0.75rem; color: var(--muted-foreground); }
+
+    .mode-grid { display: grid; grid-template-columns: 1fr; gap: 0.875rem; }
+    @media (min-width: 640px) { .mode-grid { grid-template-columns: 1fr 1fr; } }
+
+    .mode-card {
+      text-align: left; border-radius: 1rem; border: 1px solid var(--border); background: var(--card);
+      padding: 1.125rem 1.25rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem;
+      cursor: pointer; transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+    }
+    .mode-card:hover { border-color: color-mix(in srgb, var(--primary) 60%, var(--border)); }
+    .mode-card[data-selected="true"] {
+      border-color: var(--primary);
+      background-color: color-mix(in srgb, var(--primary) 7%, var(--card));
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+    .mode-top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.5rem; }
+    .mode-title-wrap { display: flex; align-items: center; gap: 0.5rem; }
+    .radio-ring {
+      width: 1rem; height: 1rem; border-radius: 9999px; border: 2px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .mode-dot { width: 0.5rem; height: 0.5rem; border-radius: 9999px; background: var(--primary); }
+    .mode-title { font-size: 1rem; font-weight: 600; }
+    .mode-pill {
+      font-size: 0.75rem; font-weight: 500; padding: 0.125rem 0.5rem;
+      border-radius: 0.375rem; background: var(--secondary); color: var(--secondary-foreground);
+    }
+    .mode-desc { margin: 0; font-size: 0.75rem; line-height: 1.55; color: var(--muted-foreground); }
+    .mode-est {
+      padding-top: 0.75rem; border-top: 1px solid var(--border);
+      display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem;
+      font-size: 0.75rem; color: var(--muted-foreground);
+    }
+    .est-size { font-size: 0.875rem; font-weight: 600; color: var(--foreground); }
+    .est-pct { margin-left: 0.375rem; font-size: 0.75rem; color: var(--success); }
+
+    .progress-card { padding: 1.5rem 1.75rem; display: flex; flex-direction: column; gap: 1rem; }
+    .progress-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+    .progress-head h2 { margin: 0; font-size: 1rem; font-weight: 600; }
+    .progress-pct { font-size: 1.125rem; font-weight: 600; color: var(--primary); }
+    .bar-track { width: 100%; height: 0.625rem; border-radius: 9999px; background: var(--secondary); overflow: hidden; }
+    .progress-bar-fill { height: 100%; border-radius: 9999px; background: var(--primary); transition: width 180ms ease-out; }
+    .progress-foot { display: flex; align-items: center; justify-content: space-between; font-size: 0.75rem; color: var(--muted-foreground); }
+    .cancel-btn { font-weight: 500; color: var(--muted-foreground); cursor: pointer; }
+    .cancel-btn:hover { color: var(--error); }
+
+    .result-card { padding: 1.5rem; display: flex; flex-direction: column; gap: 1.25rem; }
+    .result-head {
+      display: flex; flex-direction: column; gap: 0.75rem;
+      padding-bottom: 1rem; border-bottom: 1px solid var(--border);
+    }
+    @media (min-width: 640px) {
+      .result-head { flex-direction: row; align-items: center; justify-content: space-between; }
+    }
+    .check-icon {
+      width: 2.5rem; height: 2.5rem; border-radius: 9999px; background: var(--secondary);
+      color: var(--success); display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .savings-badge {
+      align-self: flex-start; padding: 0.375rem 0.75rem; border-radius: 0.75rem;
+      background: var(--secondary); color: var(--success); font-size: 0.875rem; font-weight: 600;
+    }
+    @media (min-width: 640px) { .savings-badge { align-self: center; } }
+
+    .stats-grid { display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
+    @media (min-width: 640px) { .stats-grid { grid-template-columns: repeat(3, 1fr); } }
+    .stat-box {
+      border-radius: 0.75rem; border: 1px solid var(--border); background: var(--background); padding: 0.875rem;
+    }
+    .stat-label { margin: 0; font-size: 0.75rem; color: var(--muted-foreground); }
+    .stat-val { margin: 0.25rem 0 0; font-size: 1.125rem; font-weight: 600; }
+    .text-success { color: var(--success); }
+
+    .bar-group { display: flex; flex-direction: column; gap: 0.5rem; }
+    .bar-labels { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--muted-foreground); }
+    .bar-before { height: 100%; width: 100%; border-radius: 9999px; background: var(--muted-foreground); opacity: 0.35; }
+    .bar-after { height: 100%; border-radius: 9999px; background: var(--success); transition: width 400ms ease; }
+    .tech-summary { margin: 0; font-size: 0.75rem; color: var(--muted-foreground); }
+
+    .actions { display: flex; flex-direction: column; gap: 0.75rem; }
+    @media (min-width: 640px) {
+      .actions { flex-direction: row; }
+      .actions .btn-primary { flex: 1; }
+    }
+
+    footer {
+      margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 0.5rem;
+      font-size: 0.75rem; color: var(--muted-foreground);
+    }
+    @media (min-width: 640px) {
+      footer { flex-direction: row; align-items: center; justify-content: space-between; }
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in { animation: fadeSlideIn 220ms ease-out both; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <div class="brand-row">
+          <div class="brand-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <path d="M12 18v-6"/>
+              <path d="m9 15 3 3 3-3"/>
+            </svg>
+          </div>
+          <h1>PDF Compresor Mas Jar</h1>
+        </div>
+        <p class="subtitle">Kompresi PDF nyata, gratis tanpa batas, aman langsung di browser Anda.</p>
+      </div>
+      <div class="privacy-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+        <span>100% lokal &amp; privat · Tanpa upload ke server</span>
+      </div>
+    </header>
+
+    <main>
+      <div id="errorBanner" class="hidden animate-in error-banner" role="alert">
+        <svg width="20" height="20" style="color: var(--error); flex-shrink: 0; margin-top: 2px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+        <div class="min-w-0" style="flex: 1;">
+          <p id="errorTitle" class="error-title">Gagal memproses file</p>
+          <p id="errorMessage" class="error-msg"></p>
+        </div>
+        <button id="dismissErrorBtn" type="button" class="dismiss-btn">Tutup</button>
+      </div>
+
+      <section id="uploadSection" class="animate-in">
+        <div id="dropZone" tabindex="0" role="button" aria-label="Unggah atau tarik file PDF ke sini" class="dropzone">
+          <input id="fileInput" type="file" accept="application/pdf,.pdf" class="hidden" />
+          <div class="drop-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+          </div>
+          <h2 class="drop-title">Tarik &amp; lepas file PDF di sini</h2>
+          <p class="drop-sub">atau pilih dokumen PDF dari perangkat Anda</p>
+          <button id="uploadBtn" type="button" class="btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            Upload PDF
+          </button>
+          <p class="drop-hint">Mendukung file PDF besar · Tanpa watermark · Tanpa batas harian</p>
+        </div>
+      </section>
+
+      <section id="analyzingSection" class="hidden animate-in card analyzing">
+        <div class="spinner"></div>
+        <p style="margin: 0; font-size: 0.875rem; font-weight: 500;">Menganalisis struktur PDF &amp; menghitung estimasi...</p>
+        <p id="analyzingFileName" class="truncate" style="margin: 0.25rem auto 0; max-width: 28rem; font-size: 0.75rem; color: var(--muted-foreground);"></p>
+      </section>
+
+      <section id="configSection" class="hidden animate-in stack">
+        <div class="card file-card">
+          <div class="file-left">
+            <div class="pdf-badge">PDF</div>
+            <div class="min-w-0">
+              <p id="fileNameDisplay" class="file-name truncate" title=""></p>
+              <div class="file-meta">
+                <span>Ukuran awal: <strong id="fileSizeDisplay" class="mono" style="color: var(--foreground);"></strong></span>
+                <span aria-hidden="true">·</span>
+                <span id="fileMetaDisplay"></span>
+              </div>
+            </div>
+          </div>
+          <button id="changeFileBtn" type="button" class="btn-small">Ganti File</button>
+        </div>
+
+        <div>
+          <div class="section-head">
+            <h2>Pilih Mode Kompresi</h2>
+            <span>Estimasi dihitung dari isi PDF Anda</span>
+          </div>
+          <div class="mode-grid" role="radiogroup" aria-label="Mode Kompresi PDF">
+            <button id="modeNormalCard" type="button" role="radio" aria-checked="true" data-mode="normal" data-selected="true" class="mode-card">
+              <div>
+                <div class="mode-top">
+                  <div class="mode-title-wrap">
+                    <span class="radio-ring" style="border-color: var(--primary);"><span class="mode-dot"></span></span>
+                    <span class="mode-title">Normal</span>
+                  </div>
+                  <span class="mode-pill">Seimbang</span>
+                </div>
+                <p class="mode-desc">Kompresi standar dengan kualitas dokumen tetap terjaga. Cocok untuk dokumen kerja, laporan, dan cetak.</p>
+              </div>
+              <div class="mode-est">
+                <span>Estimasi hasil</span>
+                <div>
+                  <span id="estNormalSize" class="est-size mono">—</span>
+                  <span id="estNormalPct" class="est-pct mono"></span>
+                </div>
+              </div>
+            </button>
+
+            <button id="modeStrongCard" type="button" role="radio" aria-checked="false" data-mode="strong" data-selected="false" class="mode-card">
+              <div>
+                <div class="mode-top">
+                  <div class="mode-title-wrap">
+                    <span class="radio-ring"><span class="mode-dot hidden"></span></span>
+                    <span class="mode-title">Strong</span>
+                  </div>
+                  <span class="mode-pill">Terkecil</span>
+                </div>
+                <p class="mode-desc">Kompresi maksimal untuk menghasilkan ukuran file sekecil mungkin. Ideal untuk email, unggah formulir, dan berbagi cepat.</p>
+              </div>
+              <div class="mode-est">
+                <span>Estimasi hasil</span>
+                <div>
+                  <span id="estStrongSize" class="est-size mono">—</span>
+                  <span id="estStrongPct" class="est-pct mono"></span>
+                </div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <button id="compressBtn" type="button" class="btn-primary btn-full">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/>
+            <line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/>
+          </svg>
+          <span id="compressBtnText">Kompres PDF (Mode Normal)</span>
+        </button>
+      </section>
+
+      <section id="progressSection" class="hidden animate-in card progress-card">
+        <div class="progress-head">
+          <div>
+            <h2>Mengompresi PDF...</h2>
+            <p id="progressStatus" style="margin: 0.125rem 0 0; font-size: 0.75rem; color: var(--muted-foreground);">Mempersiapkan dokumen...</p>
+          </div>
+          <span id="progressPercent" class="progress-pct mono">0%</span>
+        </div>
+        <div class="bar-track">
+          <div id="progressBar" class="progress-bar-fill" style="width: 0%"></div>
+        </div>
+        <div class="progress-foot">
+          <span id="progressDetail">Memproses secara lokal di perangkat Anda</span>
+          <button id="cancelBtn" type="button" class="cancel-btn">Batalkan</button>
+        </div>
+      </section>
+
+      <section id="resultSection" class="hidden animate-in">
+        <div class="card result-card">
+          <div class="result-head">
+            <div class="file-left">
+              <div class="check-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <h2 style="margin: 0; font-size: 1rem; font-weight: 600;">Kompresi Selesai</h2>
+                <p id="resultFileName" class="truncate" style="margin: 0.125rem 0 0; font-size: 0.75rem; color: var(--muted-foreground);"></p>
+              </div>
+            </div>
+            <div class="savings-badge mono"><span id="resultSavingsBadge">Hemat 0%</span></div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-box">
+              <p class="stat-label">Ukuran Sebelum</p>
+              <p id="resultOriginalSize" class="stat-val mono">—</p>
+            </div>
+            <div class="stat-box">
+              <p class="stat-label">Ukuran Sesudah</p>
+              <p id="resultCompressedSize" class="stat-val mono text-success">—</p>
+            </div>
+            <div class="stat-box">
+              <p class="stat-label">Penghematan</p>
+              <p id="resultSavedBytes" class="stat-val mono">—</p>
+            </div>
+          </div>
+
+          <div class="bar-group">
+            <div class="bar-labels">
+              <span>Perbandingan ukuran file</span>
+              <span id="resultRatioLabel" class="mono"></span>
+            </div>
+            <div class="bar-track"><div class="bar-before"></div></div>
+            <div class="bar-track"><div id="resultBarAfter" class="bar-after" style="width: 50%"></div></div>
+          </div>
+
+          <p id="resultTechSummary" class="tech-summary"></p>
+
+          <div class="actions">
+            <button id="downloadBtn" type="button" class="btn-primary">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Download PDF Hasil Kompresi
+            </button>
+            <button id="tryOtherModeBtn" type="button" class="btn-secondary">Coba Mode Lain</button>
+            <button id="compressAnotherBtn" type="button" class="btn-secondary btn-muted">File Lain</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>PDF Compresor Mas Jar · 100% diproses lokal di browser, dokumen kantor tidak pernah dikirim ke server.</span>
+      <span class="mono">Offline-Ready · PDF 1.0–2.0</span>
+    </footer>
+  </div>
+
+<script>
+  (() => {
+    'use strict';
+
+    // =========================================================================
+    // 1. UTILITY HELPERS
+    // =========================================================================
+    const latin1Decoder = new TextDecoder('latin1');
+    const asciiEncoder = new TextEncoder();
+
+    function formatBytes(bytes) {
+      if (bytes <= 0) return '0 B';
+      const units = ['B', 'KB', 'MB', 'GB'];
+      const i = Math.min(units.length - 1, Math.floor(Math.log(bytes) / Math.log(1024)));
+      const val = bytes / Math.pow(1024, i);
+      return `${val >= 100 ? val.toFixed(0) : val >= 10 ? val.toFixed(1) : val.toFixed(2)} ${units[i]}`;
+    }
+
+    function bytesToLatin1(u8, start = 0, end = u8.length) {
+      return latin1Decoder.decode(u8.subarray(start, end));
+    }
+
+    function latin1ToBytes(str) {
+      const out = new Uint8Array(str.length);
+      for (let i = 0; i < str.length; i++) out[i] = str.charCodeAt(i) & 0xff;
+      return out;
+    }
+
+    function indexOfBytes(haystack, needle, fromIndex = 0) {
+      const nLen = needle.length;
+      const limit = haystack.length - nLen;
+      outer: for (let i = Math.max(0, fromIndex); i <= limit; i++) {
+        for (let j = 0; j < nLen; j++) {
+          if (haystack[i + j] !== needle[j]) continue outer;
+        }
+        return i;
+      }
+      return -1;
+    }
+
+    function lastIndexOfBytes(haystack, needle, fromIndex = haystack.length - needle.length) {
+      const nLen = needle.length;
+      outer: for (let i = Math.min(fromIndex, haystack.length - nLen); i >= 0; i--) {
+        for (let j = 0; j < nLen; j++) {
+          if (haystack[i + j] !== needle[j]) continue outer;
+        }
+        return i;
+      }
+      return -1;
+    }
+
+    function yieldToUI() {
+      return new Promise((resolve) => setTimeout(resolve, 0));
+    }
+
+    // Native Web Streams Zlib Deflate / Inflate
+    async function inflateZlib(bytes) {
+      if (typeof DecompressionStream === 'undefined') {
+        throw new Error('Browser tidak mendukung DecompressionStream.');
+      }
+      const tryFormat = async (fmt) => {
+        const ds = new DecompressionStream(fmt);
+        const writer = ds.writable.getWriter();
+        const writePromise = writer.write(bytes).then(() => writer.close()).catch(() => {});
+        const reader = ds.readable.getReader();
+        const chunks = [];
+        let total = 0;
+        try {
+          while (true) {
+            const { value, done } = await reader.read();
+            if (done) break;
+            chunks.push(value);
+            total += value.length;
+          }
+        } catch (err) {
+          if (total === 0) throw err;
+        }
+        await writePromise;
+        const out = new Uint8Array(total);
+        let offset = 0;
+        for (const c of chunks) {
+          out.set(c, offset);
+          offset += c.length;
+        }
+        return out;
+      };
+      try {
+        return await tryFormat('deflate');
+      } catch {
+        return await tryFormat('deflate-raw');
+      }
+    }
+
+    async function deflateZlib(bytes) {
+      if (typeof CompressionStream === 'undefined') return null;
+      const cs = new CompressionStream('deflate');
+      const writer = cs.writable.getWriter();
+      const writePromise = writer.write(bytes).then(() => writer.close());
+      const reader = cs.readable.getReader();
+      const chunks = [];
+      let total = 0;
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        chunks.push(value);
+        total += value.length;
+      }
+      await writePromise;
+      const out = new Uint8Array(total);
+      let offset = 0;
+      for (const c of chunks) {
+        out.set(c, offset);
+        offset += c.length;
+      }
+      return out;
+    }
+
+    // PNG Predictor decoder (PDF Predictor 10..15)
+    function decodePngPredictor(data, columns, colors = 1, bpc = 8) {
+      const bpp = Math.max(1, Math.ceil((colors * bpc) / 8));
+      const rowBytes = Math.ceil((columns * colors * bpc) / 8);
+      const stride = rowBytes + 1;
+      if (stride <= 1 || data.length < stride) return data;
+      const rows = Math.floor(data.length / stride);
+      const out = new Uint8Array(rows * rowBytes);
+      let prevRow = new Uint8Array(rowBytes);
+
+      for (let r = 0; r < rows; r++) {
+        const srcOff = r * stride;
+        const dstOff = r * rowBytes;
+        const filter = data[srcOff];
+
+        for (let i = 0; i < rowBytes; i++) {
+          const x = data[srcOff + 1 + i];
+          const a = i >= bpp ? out[dstOff + i - bpp] : 0;
+          const b = prevRow[i];
+          const c = i >= bpp ? prevRow[i - bpp] : 0;
+          let val;
+          if (filter === 0) {
+            val = x;
+          } else if (filter === 1) {
+            val = (x + a) & 0xff;
+          } else if (filter === 2) {
+            val = (x + b) & 0xff;
+          } else if (filter === 3) {
+            val = (x + ((a + b) >> 1)) & 0xff;
+          } else if (filter === 4) {
+            const p = a + b - c;
+            const pa = Math.abs(p - a);
+            const pb = Math.abs(p - b);
+            const pc = Math.abs(p - c);
+            const pr = (pa <= pb && pa <= pc) ? a : (pb <= pc ? b : c);
+            val = (x + pr) & 0xff;
+          } else {
+            val = x;
+          }
+          out[dstOff + i] = val;
+        }
+        prevRow = out.subarray(dstOff, dstOff + rowBytes);
+      }
+      return out;
+    }
+
+    // =========================================================================
+    // 2. PDF DICTIONARY PARSER & MANIPULATOR (NESTING-SAFE)
+    // =========================================================================
+    function isWhitespace(code) {
+      return code === 0 || code === 9 || code === 10 || code === 12 || code === 13 || code === 32;
+    }
+
+    function isDelimiter(code) {
+      return code === 40 || code === 41 || code === 60 || code === 62 ||
+             code === 91 || code === 93 || code === 123 || code === 125 ||
+             code === 47 || code === 37;
+    }
+
+    function findMatchingDictEnd(str, startIdx) {
+      // startIdx must point to '<<'
+      let i = startIdx + 2;
+      let depth = 1;
+      const len = str.length;
+      while (i < len && depth > 0) {
+        const ch = str.charCodeAt(i);
+        if (ch === 37) { // '%' comment
+          while (i < len && str.charCodeAt(i) !== 10 && str.charCodeAt(i) !== 13) i++;
+        } else if (ch === 40) { // '(' literal string
+          let pDepth = 1;
+          i++;
+          while (i < len && pDepth > 0) {
+            const c2 = str.charCodeAt(i);
+            if (c2 === 92) { i += 2; continue; } // backslash escape
+            if (c2 === 40) pDepth++;
+            else if (c2 === 41) pDepth--;
+            i++;
+          }
+          continue;
+        } else if (ch === 60 && str.charCodeAt(i + 1) === 60) {
+          depth++;
+          i += 2;
+          continue;
+        } else if (ch === 62 && str.charCodeAt(i + 1) === 62) {
+          depth--;
+          i += 2;
+          if (depth === 0) return i;
+          continue;
+        }
+        i++;
+      }
+      return -1;
+    }
+
+    function skipPdfValue(str, idx) {
+      const len = str.length;
+      let i = idx;
+      while (i < len && isWhitespace(str.charCodeAt(i))) i++;
+      if (i >= len) return i;
+      const ch = str.charCodeAt(i);
+
+      if (ch === 60 && str.charCodeAt(i + 1) === 60) {
+        const end = findMatchingDictEnd(str, i);
+        return end === -1 ? len : end;
+      }
+      if (ch === 60) { // hex string <...>
+        const end = str.indexOf('>', i + 1);
+        return end === -1 ? len : end + 1;
+      }
+      if (ch === 40) { // literal string (...)
+        let pDepth = 1;
+        i++;
+        while (i < len && pDepth > 0) {
+          const c2 = str.charCodeAt(i);
+          if (c2 === 92) { i += 2; continue; }
+          if (c2 === 40) pDepth++;
+          else if (c2 === 41) pDepth--;
+          i++;
+        }
+        return i;
+      }
+      if (ch === 91) { // array [...]
+        let aDepth = 1;
+        i++;
+        while (i < len && aDepth > 0) {
+          const c2 = str.charCodeAt(i);
+          if (c2 === 37) {
+            while (i < len && str.charCodeAt(i) !== 10 && str.charCodeAt(i) !== 13) i++;
+            continue;
+          }
+          if (c2 === 40) { i = skipPdfValue(str, i); continue; }
+          if (c2 === 91) aDepth++;
+          else if (c2 === 93) aDepth--;
+          i++;
+        }
+        return i;
+      }
+      if (ch === 47) { // /Name
+        i++;
+        while (i < len && !isWhitespace(str.charCodeAt(i)) && !isDelimiter(str.charCodeAt(i))) i++;
+        return i;
+      }
+      // Number, boolean, null, or indirect ref "N G R"
+      const tokenStart = i;
+      while (i < len && !isWhitespace(str.charCodeAt(i)) && !isDelimiter(str.charCodeAt(i))) i++;
+      const firstTok = str.slice(tokenStart, i);
+      if (/^\d+$/.test(firstTok)) {
+        // Check if followed by "G R"
+        let j = i;
+        while (j < len && isWhitespace(str.charCodeAt(j))) j++;
+        let gStart = j;
+        while (j < len && !isWhitespace(str.charCodeAt(j)) && !isDelimiter(str.charCodeAt(j))) j++;
+        const secondTok = str.slice(gStart, j);
+        if (/^\d+$/.test(secondTok)) {
+          let k = j;
+          while (k < len && isWhitespace(str.charCodeAt(k))) k++;
+          if (str.charCodeAt(k) === 82 && (k + 1 >= len || isWhitespace(str.charCodeAt(k + 1)) || isDelimiter(str.charCodeAt(k + 1)))) {
+            return k + 1;
+          }
+        }
+      }
+      return i;
+    }
+
+    // Parse top-level entries of a dictionary string "<< ... >>"
+    function parseTopLevelDict(dictStr) {
+      const entries = new Map();
+      if (!dictStr || !dictStr.startsWith('<<') || !dictStr.endsWith('>>')) return entries;
+      const bodyEnd = dictStr.length - 2;
+      let i = 2;
+      while (i < bodyEnd) {
+        while (i < bodyEnd && isWhitespace(dictStr.charCodeAt(i))) i++;
+        if (i >= bodyEnd) break;
+        if (dictStr.charCodeAt(i) === 37) {
+          while (i < bodyEnd && dictStr.charCodeAt(i) !== 10 && dictStr.charCodeAt(i) !== 13) i++;
+          continue;
+        }
+        if (dictStr.charCodeAt(i) !== 47) {
+          // Unexpected token, skip
+          i++;
+          continue;
+        }
+        const keyStart = i;
+        i++;
+        while (i < bodyEnd && !isWhitespace(dictStr.charCodeAt(i)) && !isDelimiter(dictStr.charCodeAt(i))) i++;
+        const key = dictStr.slice(keyStart, i);
+        while (i < bodyEnd && isWhitespace(dictStr.charCodeAt(i))) i++;
+        const valStart = i;
+        const valEnd = skipPdfValue(dictStr, valStart);
+        entries.set(key, {
+          value: dictStr.slice(valStart, valEnd).trim(),
+          keyStart,
+          valStart,
+          valEnd
+        });
+        i = valEnd;
+      }
+      return entries;
+    }
+
+    function updateDictEntries(dictStr, updates = {}, removals = []) {
+      const entries = parseTopLevelDict(dictStr);
+      const removeSet = new Set(removals);
+      const parts = [];
+      for (const [k, info] of entries.entries()) {
+        if (removeSet.has(k)) continue;
+        if (Object.prototype.hasOwnProperty.call(updates, k)) {
+          parts.push(`${k} ${updates[k]}`);
+        } else {
+          parts.push(`${k} ${info.value}`);
+        }
+      }
+      for (const [k, v] of Object.entries(updates)) {
+        if (!entries.has(k) && !removeSet.has(k)) {
+          parts.push(`${k} ${v}`);
+        }
+      }
+      return `<< ${parts.join(' ')} >>`;
+    }
+
+    function parseIndirectRef(val) {
+      if (!val) return null;
+      const m = val.trim().match(/^(\d+)\s+(\d+)\s+R$/);
+      return m ? parseInt(m[1], 10) : null;
+    }
+
+    function parseNumberArray(val) {
+      if (!val) return [];
+      const inner = val.replace(/^\[|\]$/g, '').trim();
+      if (!inner) return [];
+      return inner.split(/\s+/).map(Number).filter((n) => !Number.isNaN(n));
+    }
+
+    // =========================================================================
+    // 3. REAL PDF ENGINE (PARSE, ANALYZE, COMPRESS, REBUILD)
+    // =========================================================================
+    class RealPdfEngine {
+      constructor(u8) {
+        this.u8 = u8;
+        this.xref = new Map(); // objNum -> { type: 1|2, offset?, stmObjNum?, stmIndex? }
+        this.trailerDictStr = '';
+        this.rootRef = null;
+        this.infoRef = null;
+        this.isEncrypted = false;
+        this.version = '1.5';
+        this.objStmCache = new Map(); // stmObjNum -> Map<objNum, Uint8Array>
+        this.parsedObjects = new Map(); // objNum -> { dictStr, rawBodyStr, streamBytes, isStream, hasDict }
+      }
+
+      async parse() {
+        // Verify %PDF- header
+        const headStr = bytesToLatin1(this.u8, 0, Math.min(1024, this.u8.length));
+        const pdfIdx = headStr.indexOf('%PDF-');
+        if (pdfIdx === -1) {
+          throw new Error('File ini bukan dokumen PDF yang valid (header %PDF tidak ditemukan).');
+        }
+        const verMatch = headStr.slice(pdfIdx, pdfIdx + 12).match(/%PDF-(\d+\.\d+)/);
+        if (verMatch) this.version = verMatch[1];
+
+        // Locate startxref near EOF
+        const tailStart = Math.max(0, this.u8.length - 8192);
+        const tailStr = bytesToLatin1(this.u8, tailStart, this.u8.length);
+        const startXrefMatches = [...tailStr.matchAll(/startxref\s+(\d+)/g)];
+
+        let parsedOk = false;
+        if (startXrefMatches.length > 0) {
+          const lastOffset = parseInt(startXrefMatches[startXrefMatches.length - 1][1], 10);
+          try {
+            await this._parseXRefChain(lastOffset);
+            parsedOk = this.xref.size > 0 && this.rootRef !== null;
+          } catch {
+            parsedOk = false;
+          }
+        }
+
+        // Fallback: full object scan if xref was malformed
+        if (!parsedOk) {
+          this._fallbackScanObjects();
+        }
+
+        if (this.isEncrypted) {
+          throw new Error('PDF ini terenkripsi atau dilindungi kata sandi. Hapus kata sandi terlebih dahulu untuk mengompresi.');
+        }
+        if (!this.rootRef) {
+          throw new Error('Struktur katalog (/Root) PDF tidak ditemukan. File mungkin rusak.');
+        }
+      }
+
+      async _parseXRefChain(offset) {
+        const visited = new Set();
+        let cur = offset;
+        while (cur !== null && cur >= 0 && cur < this.u8.length && !visited.has(cur)) {
+          visited.add(cur);
+          // Skip leading whitespace
+          while (cur < this.u8.length && isWhitespace(this.u8[cur])) cur++;
+          const probe = bytesToLatin1(this.u8, cur, Math.min(cur + 32, this.u8.length));
+          if (probe.startsWith('xref')) {
+            cur = await this._parseClassicXRef(cur);
+          } else {
+            cur = await this._parseXRefStream(cur);
+          }
+        }
+      }
+
+      async _parseClassicXRef(startOffset) {
+        // Read up to trailer
+        const trailerMarker = asciiEncoder.encode('trailer');
+        const trailerPos = indexOfBytes(this.u8, trailerMarker, startOffset);
+        if (trailerPos === -1) return null;
+
+        const xrefText = bytesToLatin1(this.u8, startOffset + 4, trailerPos);
+        const lines = xrefText.split(/\r?\n/);
+        let curObjNum = 0;
+        let remaining = 0;
+
+        for (const rawLine of lines) {
+          const line = rawLine.trim();
+          if (!line) continue;
+          if (remaining === 0) {
+            const sub = line.match(/^(\d+)\s+(\d+)$/);
+            if (sub) {
+              curObjNum = parseInt(sub[1], 10);
+              remaining = parseInt(sub[2], 10);
+            }
+          } else {
+            const ent = line.match(/^(\d{10})\s+(\d{5})\s+([nf])$/);
+            if (ent) {
+              const off = parseInt(ent[1], 10);
+              const flag = ent[3];
+              if (flag === 'n' && off > 0 && !this.xref.has(curObjNum)) {
+                this.xref.set(curObjNum, { type: 1, offset: off });
+              }
+              curObjNum++;
+              remaining--;
+            }
+          }
+        }
+
+        // Parse trailer dictionary
+        const afterTrailer = bytesToLatin1(this.u8, trailerPos, Math.min(trailerPos + 4096, this.u8.length));
+        const dictStart = afterTrailer.indexOf('<<');
+        if (dictStart === -1) return null;
+        const dictEnd = findMatchingDictEnd(afterTrailer, dictStart);
+        if (dictEnd === -1) return null;
+        const dictStr = afterTrailer.slice(dictStart, dictEnd);
+        const dict = parseTopLevelDict(dictStr);
+
+        if (!this.trailerDictStr) this.trailerDictStr = dictStr;
+        if (!this.rootRef && dict.has('/Root')) this.rootRef = parseIndirectRef(dict.get('/Root').value);
+        if (!this.infoRef && dict.has('/Info')) this.infoRef = parseIndirectRef(dict.get('/Info').value);
+        if (dict.has('/Encrypt')) this.isEncrypted = true;
+
+        // Hybrid-reference PDF: also parse /XRefStm if present
+        if (dict.has('/XRefStm')) {
+          const stmOff = parseInt(dict.get('/XRefStm').value, 10);
+          if (!Number.isNaN(stmOff) && stmOff > 0) {
+            await this._parseXRefStream(stmOff);
+          }
+        }
+
+        if (dict.has('/Prev')) {
+          const prev = parseInt(dict.get('/Prev').value, 10);
+          return Number.isNaN(prev) ? null : prev;
+        }
+        return null;
+      }
+
+      async _parseXRefStream(offset) {
+        const obj = this._readIndirectObjectAt(offset);
+        if (!obj || !obj.hasDict || !obj.isStream) return null;
+        const dict = parseTopLevelDict(obj.dictStr);
+        if (!dict.has('/Type') || dict.get('/Type').value !== '/XRef') return null;
+
+        if (!this.trailerDictStr) this.trailerDictStr = obj.dictStr;
+        if (!this.rootRef && dict.has('/Root')) this.rootRef = parseIndirectRef(dict.get('/Root').value);
+        if (!this.infoRef && dict.has('/Info')) this.infoRef = parseIndirectRef(dict.get('/Info').value);
+        if (dict.has('/Encrypt')) this.isEncrypted = true;
+
+        const w = parseNumberArray(dict.get('/W')?.value);
+        if (w.length < 3) return null;
+        const size = parseInt(dict.get('/Size')?.value || '0', 10);
+        const indexArr = dict.has('/Index') ? parseNumberArray(dict.get('/Index').value) : [0, size];
+
+        let decoded = obj.streamBytes;
+        const filterVal = dict.get('/Filter')?.value || '';
+        if (filterVal.includes('/FlateDecode')) {
+          decoded = await inflateZlib(decoded);
+        }
+        if (dict.has('/DecodeParms')) {
+          const dp = parseTopLevelDict(dict.get('/DecodeParms').value);
+          const predictor = parseInt(dp.get('/Predictor')?.value || '1', 10);
+          if (predictor >= 10) {
+            const cols = parseInt(dp.get('/Columns')?.value || String(w[0] + w[1] + w[2]), 10);
+            decoded = decodePngPredictor(decoded, cols, 1, 8);
+          }
+        }
+
+        const entryLen = w[0] + w[1] + w[2];
+        const readInt = (buf, pos, len) => {
+          let v = 0;
+          for (let i = 0; i < len; i++) v = v * 256 + buf[pos + i];
+          return v;
+        };
+
+        let pos = 0;
+        for (let idx = 0; idx < indexArr.length; idx += 2) {
+          const startNum = indexArr[idx];
+          const count = indexArr[idx + 1];
+          for (let k = 0; k < count; k++) {
+            if (pos + entryLen > decoded.length) break;
+            const objNum = startNum + k;
+            const type = w[0] === 0 ? 1 : readInt(decoded, pos, w[0]);
+            const f1 = w[1] === 0 ? 0 : readInt(decoded, pos + w[0], w[1]);
+            const f2 = w[2] === 0 ? 0 : readInt(decoded, pos + w[0] + w[1], w[2]);
+            pos += entryLen;
+
+            if (!this.xref.has(objNum)) {
+              if (type === 1 && f1 > 0) {
+                this.xref.set(objNum, { type: 1, offset: f1 });
+              } else if (type === 2) {
+                this.xref.set(objNum, { type: 2, stmObjNum: f1, stmIndex: f2 });
+              }
+            }
+          }
+        }
+
+        if (dict.has('/Prev')) {
+          const prev = parseInt(dict.get('/Prev').value, 10);
+          return Number.isNaN(prev) ? null : prev;
+        }
+        return null;
+      }
+
+      _fallbackScanObjects() {
+        const objWord = asciiEncoder.encode(' obj');
+        let pos = 0;
+        while (pos < this.u8.length) {
+          const found = indexOfBytes(this.u8, objWord, pos);
+          if (found === -1) break;
+          // Look back up to 24 bytes for "N G"
+          const backStart = Math.max(0, found - 24);
+          const prefix = bytesToLatin1(this.u8, backStart, found);
+          const m = prefix.match(/(?:^|[\r\n\s])(\d+)\s+(\d+)$/);
+          if (m) {
+            const objNum = parseInt(m[1], 10);
+            const objStart = backStart + prefix.lastIndexOf(m[1]);
+            this.xref.set(objNum, { type: 1, offset: objStart });
+          }
+          pos = found + 4;
+        }
+        // Look for trailer /Root
+        const tailStart = Math.max(0, this.u8.length - 16384);
+        const tail = bytesToLatin1(this.u8, tailStart, this.u8.length);
+        const rootM = tail.match(/\/Root\s+(\d+)\s+\d+\s+R/);
+        if (rootM) this.rootRef = parseInt(rootM[1], 10);
+        const infoM = tail.match(/\/Info\s+(\d+)\s+\d+\s+R/);
+        if (infoM) this.infoRef = parseInt(infoM[1], 10);
+        if (/\/Encrypt\s/.test(tail)) this.isEncrypted = true;
+      }
+
+      _readIndirectObjectAt(offset) {
+        if (offset < 0 || offset >= this.u8.length) return null;
+        // Read header chunk to find "N G obj" and dictionary/endobj
+        const probeEnd = Math.min(this.u8.length, offset + 16384);
+        const probeStr = bytesToLatin1(this.u8, offset, probeEnd);
+        const headerM = probeStr.match(/^\s*(\d+)\s+(\d+)\s+obj\b/);
+        if (!headerM) return null;
+
+        const bodyOffset = offset + headerM[0].length;
+        // Skip whitespace after 'obj'
+        let p = bodyOffset;
+        while (p < this.u8.length && isWhitespace(this.u8[p])) p++;
+
+        // Check if object starts with a dictionary '<<'
+        if (this.u8[p] === 60 && this.u8[p + 1] === 60) {
+          // Ensure we have enough text to find matching '>>'
+          let windowSize = 32768;
+          let dictStr = '';
+          let dictEndAbs = -1;
+          while (true) {
+            const sliceEnd = Math.min(this.u8.length, p + windowSize);
+            const chunk = bytesToLatin1(this.u8, p, sliceEnd);
+            const endRel = findMatchingDictEnd(chunk, 0);
+            if (endRel !== -1) {
+              dictStr = chunk.slice(0, endRel);
+              dictEndAbs = p + endRel;
+              break;
+            }
+            if (sliceEnd >= this.u8.length) return null;
+            windowSize *= 2;
+          }
+
+          // Check if followed by 'stream'
+          let afterDict = dictEndAbs;
+          while (afterDict < this.u8.length && isWhitespace(this.u8[afterDict])) afterDict++;
+          const maybeStream = bytesToLatin1(this.u8, afterDict, Math.min(afterDict + 8, this.u8.length));
+          if (maybeStream.startsWith('stream')) {
+            let stmStart = afterDict + 6;
+            if (this.u8[stmStart] === 13 && this.u8[stmStart + 1] === 10) stmStart += 2;
+            else if (this.u8[stmStart] === 10 || this.u8[stmStart] === 13) stmStart += 1;
+
+            const dict = parseTopLevelDict(dictStr);
+            let stmLen = -1;
+            if (dict.has('/Length')) {
+              const lenVal = dict.get('/Length').value;
+              if (/^\d+$/.test(lenVal)) {
+                stmLen = parseInt(lenVal, 10);
+              } else {
+                const lenRef = parseIndirectRef(lenVal);
+                if (lenRef !== null && this.xref.has(lenRef)) {
+                  const refEntry = this.xref.get(lenRef);
+                  if (refEntry.type === 1) {
+                    const lenObj = this._readIndirectObjectAt(refEntry.offset);
+                    if (lenObj && !lenObj.isStream && /^\d+$/.test(lenObj.rawBodyStr.trim())) {
+                      stmLen = parseInt(lenObj.rawBodyStr.trim(), 10);
+                    }
+                  }
+                }
+              }
+            }
+
+            let stmEnd = -1;
+            if (stmLen >= 0 && stmStart + stmLen <= this.u8.length) {
+              // Verify 'endstream' follows within a few bytes
+              const checkAfter = bytesToLatin1(this.u8, stmStart + stmLen, Math.min(this.u8.length, stmStart + stmLen + 20));
+              if (/^\s*endstream/.test(checkAfter)) {
+                stmEnd = stmStart + stmLen;
+              }
+            }
+            if (stmEnd === -1) {
+              const endStmPos = indexOfBytes(this.u8, asciiEncoder.encode('endstream'), stmStart);
+              if (endStmPos === -1) return null;
+              stmEnd = endStmPos;
+              if (stmEnd > stmStart && this.u8[stmEnd - 1] === 10) stmEnd--;
+              if (stmEnd > stmStart && this.u8[stmEnd - 1] === 13) stmEnd--;
+            }
+
+            return {
+              hasDict: true,
+              isStream: true,
+              dictStr,
+              rawBodyStr: dictStr,
+              streamBytes: this.u8.subarray(stmStart, stmEnd)
+            };
+          }
+
+          return {
+            hasDict: true,
+            isStream: false,
+            dictStr,
+            rawBodyStr: dictStr,
+            streamBytes: null
+          };
+        }
+
+        // Non-dict indirect object (array, number, string, etc.)
+        const endObjPos = indexOfBytes(this.u8, asciiEncoder.encode('endobj'), p);
+        if (endObjPos === -1) return null;
+        const rawBodyStr = bytesToLatin1(this.u8, p, endObjPos).trim();
+        return {
+          hasDict: false,
+          isStream: false,
+          dictStr: '',
+          rawBodyStr,
+          streamBytes: null
+        };
+      }
+
+      async _loadObjStm(stmObjNum) {
+        if (this.objStmCache.has(stmObjNum)) return this.objStmCache.get(stmObjNum);
+        const map = new Map();
+        const entry = this.xref.get(stmObjNum);
+        if (!entry || entry.type !== 1) {
+          this.objStmCache.set(stmObjNum, map);
+          return map;
+        }
+        const stmObj = this._readIndirectObjectAt(entry.offset);
+        if (!stmObj || !stmObj.isStream) {
+          this.objStmCache.set(stmObjNum, map);
+          return map;
+        }
+        const dict = parseTopLevelDict(stmObj.dictStr);
+        const n = parseInt(dict.get('/N')?.value || '0', 10);
+        const first = parseInt(dict.get('/First')?.value || '0', 10);
+        let decoded = stmObj.streamBytes;
+        const filterVal = dict.get('/Filter')?.value || '';
+        if (filterVal.includes('/FlateDecode')) {
+          decoded = await inflateZlib(decoded);
+        }
+
+        const headerStr = bytesToLatin1(decoded, 0, Math.min(first, decoded.length));
+        const nums = headerStr.trim().split(/\s+/).map(Number);
+        const pairs = [];
+        for (let i = 0; i < n * 2 && i + 1 < nums.length; i += 2) {
+          pairs.push({ objNum: nums[i], relOffset: nums[i + 1] });
+        }
+        for (let i = 0; i < pairs.length; i++) {
+          const start = first + pairs[i].relOffset;
+          const end = i + 1 < pairs.length ? first + pairs[i + 1].relOffset : decoded.length;
+          if (start >= 0 && end <= decoded.length && end >= start) {
+            const rawStr = bytesToLatin1(decoded, start, end).trim();
+            const hasDict = rawStr.startsWith('<<') && rawStr.endsWith('>>');
+            map.set(pairs[i].objNum, {
+              hasDict,
+              isStream: false,
+              dictStr: hasDict ? rawStr : '',
+              rawBodyStr: rawStr,
+              streamBytes: null
+            });
+          }
+        }
+        this.objStmCache.set(stmObjNum, map);
+        return map;
+      }
+
+      async getObject(objNum) {
+        if (this.parsedObjects.has(objNum)) return this.parsedObjects.get(objNum);
+        const entry = this.xref.get(objNum);
+        if (!entry) return null;
+        let obj = null;
+        if (entry.type === 1) {
+          obj = this._readIndirectObjectAt(entry.offset);
+        } else if (entry.type === 2) {
+          const stmMap = await this._loadObjStm(entry.stmObjNum);
+          obj = stmMap.get(objNum) || null;
+        }
+        if (obj) this.parsedObjects.set(objNum, obj);
+        return obj;
+      }
+
+      // Collect reachable objects starting from Root (and Info)
+      async collectReachable(stripMetadata = false) {
+        const visited = new Set();
+        const queue = [];
+        if (this.rootRef) queue.push(this.rootRef);
+        if (this.infoRef && !stripMetadata) queue.push(this.infoRef);
+
+        while (queue.length > 0) {
+          const objNum = queue.shift();
+          if (visited.has(objNum)) continue;
+          visited.add(objNum);
+          const obj = await this.getObject(objNum);
+          if (!obj) continue;
+
+          let scanStr = obj.rawBodyStr;
+          if (stripMetadata && obj.hasDict) {
+            // Do not follow /Metadata, /Thumb, /PieceInfo in Strong mode
+            scanStr = updateDictEntries(obj.dictStr, {}, ['/Metadata', '/Thumb', '/PieceInfo']);
+          }
+          // Find all "N G R" indirect references (outside literal strings)
+          const refMatches = scanStr.matchAll(/(\d+)\s+\d+\s+R\b/g);
+          for (const m of refMatches) {
+            const refNum = parseInt(m[1], 10);
+            if (!visited.has(refNum) && this.xref.has(refNum)) {
+              queue.push(refNum);
+            }
+          }
+        }
+        return visited;
+      }
+
+      // Analyze PDF structure & compute real data-driven estimates for Normal & Strong
+      async analyze() {
+        const reachable = await this.collectReachable(false);
+        let pageCount = 0;
+        let jpegImageCount = 0;
+        let jpegBytes = 0;
+        let flateImageCount = 0;
+        let flateImageBytes = 0;
+        let uncompressedStreamBytes = 0;
+        let metadataBytes = 0;
+        let totalReachableBytes = 0;
+        let largestJpegObj = null;
+
+        for (const objNum of reachable) {
+          const obj = await this.getObject(objNum);
+          if (!obj) continue;
+          const bodyLen = obj.rawBodyStr.length + (obj.streamBytes ? obj.streamBytes.length : 0);
+          totalReachableBytes += bodyLen;
+
+          if (!obj.hasDict) continue;
+          const dict = parseTopLevelDict(obj.dictStr);
+          const type = dict.get('/Type')?.value || '';
+          const subtype = dict.get('/Subtype')?.value || '';
+
+          if (type === '/Page') pageCount++;
+          if (type === '/Metadata') {
+            metadataBytes += bodyLen;
+            continue;
+          }
+
+          if (obj.isStream && obj.streamBytes) {
+            const sLen = obj.streamBytes.length;
+            const filter = dict.get('/Filter')?.value || '';
+            const isMask = dict.get('/ImageMask')?.value === 'true';
+
+            if (subtype === '/Image' && !isMask && sLen > 4096) {
+              const cs = dict.get('/ColorSpace')?.value || '';
+              const isCmyk = cs.includes('/DeviceCMYK');
+              if (!isCmyk && (filter === '/DCTDecode' || filter === '[/DCTDecode]')) {
+                jpegImageCount++;
+                jpegBytes += sLen;
+                if (!largestJpegObj || sLen > largestJpegObj.streamBytes.length) {
+                  largestJpegObj = { obj, dict };
+                }
+              } else if (!isCmyk && (filter === '/FlateDecode' || filter === '[/FlateDecode]' || !filter)) {
+                const bpc = parseInt(dict.get('/BitsPerComponent')?.value || '8', 10);
+                if (bpc === 8 && (cs === '/DeviceRGB' || cs === '/DeviceGray')) {
+                  flateImageCount++;
+                  flateImageBytes += sLen;
+                }
+              }
+            } else if (!filter && sLen > 128) {
+              uncompressedStreamBytes += sLen;
+            }
+          }
+        }
+
+        // Sample the largest JPEG image (if any) to calibrate real compression ratio!
+        let normalJpegRatio = 0.56;
+        let strongJpegRatio = 0.26;
+        if (largestJpegObj) {
+          try {
+            const origLen = largestJpegObj.obj.streamBytes.length;
+            const hasSMask = largestJpegObj.dict.has('/SMask');
+            const normSample = await reencodeJpegBytes(largestJpegObj.obj.streamBytes, 0.72, hasSMask ? 0 : 1800);
+            if (normSample && normSample.bytes.length < origLen) {
+              normalJpegRatio = Math.max(0.15, Math.min(0.95, normSample.bytes.length / origLen));
+            } else {
+              normalJpegRatio = 0.96;
+            }
+            const strSample = await reencodeJpegBytes(largestJpegObj.obj.streamBytes, 0.38, hasSMask ? 0 : 1080);
+            if (strSample && strSample.bytes.length < origLen) {
+              strongJpegRatio = Math.max(0.08, Math.min(normalJpegRatio, strSample.bytes.length / origLen));
+            } else {
+              strongJpegRatio = Math.min(normalJpegRatio, 0.88);
+            }
+          } catch {
+            // Keep calibrated defaults
+          }
+        }
+
+        const originalSize = this.u8.length;
+        const deadBytes = Math.max(0, originalSize - totalReachableBytes - Math.min(originalSize * 0.04, 16384));
+        const otherBytes = Math.max(0, totalReachableBytes - jpegBytes - flateImageBytes - uncompressedStreamBytes - metadataBytes);
+        const overhead = Math.min(originalSize * 0.02 + 1024, reachable.size * 38 + 512);
+
+        const estNormal = Math.min(
+          originalSize,
+          Math.max(
+            2048,
+            Math.round(
+              otherBytes +
+              metadataBytes +
+              jpegBytes * normalJpegRatio +
+              flateImageBytes * 0.32 +
+              uncompressedStreamBytes * 0.42 +
+              overhead
+            )
+          )
+        );
+
+        const estStrong = Math.min(
+          estNormal,
+          Math.max(
+            2048,
+            Math.round(
+              otherBytes * 0.98 +
+              jpegBytes * strongJpegRatio +
+              flateImageBytes * 0.16 +
+              uncompressedStreamBytes * 0.38 +
+              overhead * 0.9
+            )
+          )
+        );
+
+        return {
+          originalSize,
+          pageCount: Math.max(1, pageCount),
+          totalImages: jpegImageCount + flateImageCount,
+          jpegImageCount,
+          flateImageCount,
+          uncompressedStreamBytes,
+          deadBytes,
+          reachableCount: reachable.size,
+          totalXrefCount: this.xref.size,
+          estNormal,
+          estStrong
+        };
+      }
+
+      // Real Compression & Rebuild
+      async compress(mode, onProgress, isCancelled) {
+        const startTime = performance.now();
+        const isStrong = mode === 'strong';
+        const jpegQuality = isStrong ? 0.38 : 0.72;
+        const flateToJpegQuality = isStrong ? 0.40 : 0.75;
+        const maxImageDim = isStrong ? 1080 : 1800;
+
+        onProgress(5, 'Memetakan objek dokumen PDF...');
+        const reachable = await this.collectReachable(isStrong);
+        const keptNums = Array.from(reachable).sort((a, b) => a - b);
+        const prunedCount = Math.max(0, this.xref.size - keptNums.length);
+
+        const stats = {
+          imagesCompressed: 0,
+          streamsCompressed: 0,
+          objectsPruned: prunedCount,
+          totalObjects: keptNums.length
+        };
+
+        // Output chunks (memory-friendly for large PDFs)
+        const chunks = [];
+        let byteOffset = 0;
+        const pushBytes = (u8) => {
+          chunks.push(u8);
+          byteOffset += u8.length;
+        };
+        const pushStr = (s) => {
+          const b = latin1ToBytes(s);
+          chunks.push(b);
+          byteOffset += b.length;
+        };
+
+        // Write PDF header + binary marker
+        pushBytes(new Uint8Array([
+          0x25, 0x50, 0x44, 0x46, 0x2d, 0x31, 0x2e, 0x35, 0x0a, // %PDF-1.5\n
+          0x25, 0xe2, 0xe3, 0xcf, 0xd3, 0x0a                    // binary comment
+        ]));
+
+        const newOffsets = new Map();
+        const total = keptNums.length;
+
+        for (let idx = 0; idx < total; idx++) {
+          if (isCancelled()) throw new Error('CANCELLED');
+
+          const objNum = keptNums[idx];
+          const obj = await this.getObject(objNum);
+          if (!obj) continue;
+
+          if (idx % 12 === 0) {
+            const pct = 8 + Math.round((idx / Math.max(1, total)) * 84);
+            onProgress(pct, `Mengoptimalkan objek ${idx + 1} dari ${total}...`);
+            await yieldToUI();
+          }
+
+          let outDictStr = obj.dictStr;
+          let outStreamBytes = obj.streamBytes;
+
+          if (obj.hasDict && isStrong) {
+            // Strip non-essential metadata/thumbnail references
+            const d = parseTopLevelDict(outDictStr);
+            if (d.has('/Metadata') || d.has('/Thumb') || d.has('/PieceInfo')) {
+              outDictStr = updateDictEntries(outDictStr, {}, ['/Metadata', '/Thumb', '/PieceInfo']);
+            }
+          }
+
+          if (obj.isStream && outStreamBytes) {
+            const dict = parseTopLevelDict(outDictStr);
+            const subtype = dict.get('/Subtype')?.value || '';
+            const filter = dict.get('/Filter')?.value || '';
+            const isMask = dict.get('/ImageMask')?.value === 'true';
+
+            // A. Image XObject compression
+            if (subtype === '/Image' && !isMask && outStreamBytes.length > 4096) {
+              const cs = dict.get('/ColorSpace')?.value || '';
+              const isCmyk = cs.includes('/DeviceCMYK');
+              const hasSMask = dict.has('/SMask') || dict.has('/Mask');
+              const allowedMaxDim = hasSMask ? 0 : maxImageDim;
+
+              if (!isCmyk && (filter === '/DCTDecode' || filter === '[/DCTDecode]')) {
+                const pct = 8 + Math.round((idx / Math.max(1, total)) * 84);
+                onProgress(pct, `Mengompresi gambar #${stats.imagesCompressed + 1}...`);
+                await yieldToUI();
+
+                const res = await reencodeJpegBytes(outStreamBytes, jpegQuality, allowedMaxDim);
+                if (res && res.bytes.length < outStreamBytes.length * 0.97) {
+                  outStreamBytes = res.bytes;
+                  outDictStr = updateDictEntries(
+                    outDictStr,
+                    {
+                      '/Width': String(res.width),
+                      '/Height': String(res.height),
+                      '/Filter': '/DCTDecode',
+                      '/ColorSpace': '/DeviceRGB',
+                      '/BitsPerComponent': '8',
+                      '/Length': String(outStreamBytes.length)
+                    },
+                    ['/DecodeParms', '/Decode', '/Intent']
+                  );
+                  stats.imagesCompressed++;
+                }
+              } else if (!isCmyk && (filter === '/FlateDecode' || filter === '[/FlateDecode]' || !filter)) {
+                const bpc = parseInt(dict.get('/BitsPerComponent')?.value || '8', 10);
+                const w = parseInt(dict.get('/Width')?.value || '0', 10);
+                const h = parseInt(dict.get('/Height')?.value || '0', 10);
+                const channels = cs === '/DeviceRGB' ? 3 : (cs === '/DeviceGray' ? 1 : 0);
+
+                if (bpc === 8 && w > 32 && h > 32 && channels > 0) {
+                  const pct = 8 + Math.round((idx / Math.max(1, total)) * 84);
+                  onProgress(pct, `Mengonversi & mengompresi gambar #${stats.imagesCompressed + 1}...`);
+                  await yieldToUI();
+
+                  const res = await reencodeFlateImageToJpeg(
+                    outStreamBytes,
+                    w,
+                    h,
+                    channels,
+                    filter.includes('/FlateDecode'),
+                    dict.get('/DecodeParms')?.value || '',
+                    flateToJpegQuality,
+                    allowedMaxDim
+                  );
+                  if (res && res.bytes.length < outStreamBytes.length * 0.95) {
+                    outStreamBytes = res.bytes;
+                    outDictStr = updateDictEntries(
+                      outDictStr,
+                      {
+                        '/Width': String(res.width),
+                        '/Height': String(res.height),
+                        '/Filter': '/DCTDecode',
+                        '/ColorSpace': '/DeviceRGB',
+                        '/BitsPerComponent': '8',
+                        '/Length': String(outStreamBytes.length)
+                      },
+                      ['/DecodeParms', '/Decode', '/Intent']
+                    );
+                    stats.imagesCompressed++;
+                  }
+                }
+              }
+            }
+            // B. Uncompressed non-image stream -> Deflate
+            else if (!filter && outStreamBytes.length > 64) {
+              const deflated = await deflateZlib(outStreamBytes);
+              if (deflated && deflated.length + 24 < outStreamBytes.length) {
+                outStreamBytes = deflated;
+                outDictStr = updateDictEntries(outDictStr, {
+                  '/Filter': '/FlateDecode',
+                  '/Length': String(outStreamBytes.length)
+                });
+                stats.streamsCompressed++;
+              }
+            }
+
+            // Ensure /Length is always accurate direct integer
+            outDictStr = updateDictEntries(outDictStr, {
+              '/Length': String(outStreamBytes.length)
+            });
+
+            newOffsets.set(objNum, byteOffset);
+            pushStr(`${objNum} 0 obj\n${outDictStr}\nstream\n`);
+            pushBytes(outStreamBytes);
+            pushStr(`\nendstream\nendobj\n`);
+          } else {
+            newOffsets.set(objNum, byteOffset);
+            const body = obj.hasDict ? outDictStr : obj.rawBodyStr;
+            pushStr(`${objNum} 0 obj\n${body}\nendobj\n`);
+          }
+        }
+
+        if (isCancelled()) throw new Error('CANCELLED');
+        onProgress(95, 'Menyusun tabel cross-reference (xref) & finalisasi PDF...');
+        await yieldToUI();
+
+        // Build compact xref table with contiguous subsections
+        const xrefOffset = byteOffset;
+        const writtenNums = Array.from(newOffsets.keys()).sort((a, b) => a - b);
+        const maxObjNum = writtenNums.length > 0 ? writtenNums[writtenNums.length - 1] : 0;
+
+        let xrefStr = 'xref\n0 1\n0000000000 65535 f \n';
+        let i = 0;
+        while (i < writtenNums.length) {
+          const start = writtenNums[i];
+          let end = i;
+          while (end + 1 < writtenNums.length && writtenNums[end + 1] === writtenNums[end] + 1) {
+            end++;
+          }
+          const count = end - i + 1;
+          xrefStr += `${start} ${count}\n`;
+          for (let j = i; j <= end; j++) {
+            const off = String(newOffsets.get(writtenNums[j])).padStart(10, '0');
+            xrefStr += `${off} 00000 n \n`;
+          }
+          i = end + 1;
+        }
+        pushStr(xrefStr);
+
+        // Trailer
+        let trailerEntries = `/Size ${maxObjNum + 1} /Root ${this.rootRef} 0 R`;
+        if (this.infoRef && newOffsets.has(this.infoRef)) {
+          trailerEntries += ` /Info ${this.infoRef} 0 R`;
+        }
+        pushStr(`trailer\n<< ${trailerEntries} >>\nstartxref\n${xrefOffset}\n%%EOF\n`);
+
+        onProgress(100, 'Selesai!');
+        const blob = new Blob(chunks, { type: 'application/pdf' });
+        const elapsedMs = Math.round(performance.now() - startTime);
+
+        return {
+          blob,
+          originalSize: this.u8.length,
+          compressedSize: blob.size,
+          elapsedMs,
+          stats
+        };
+      }
+    }
+
+    // =========================================================================
+    // 4. IMAGE RE-ENCODING (CANVAS + IMAGEBITMAP)
+    // =========================================================================
+    function canvasToJpegBytes(canvas, quality) {
+      return new Promise((resolve) => {
+        canvas.toBlob(async (blob) => {
+          if (!blob) return resolve(null);
+          const buf = await blob.arrayBuffer();
+          resolve(new Uint8Array(buf));
+        }, 'image/jpeg', quality);
+      });
+    }
+
+    async function reencodeJpegBytes(jpegBytes, quality, maxDim) {
+      let bitmap = null;
+      const canvas = document.createElement('canvas');
+      try {
+        const srcBlob = new Blob([jpegBytes], { type: 'image/jpeg' });
+        bitmap = await createImageBitmap(srcBlob);
+        let targetW = bitmap.width;
+        let targetH = bitmap.height;
+
+        if (maxDim > 0 && (targetW > maxDim || targetH > maxDim)) {
+          const scale = maxDim / Math.max(targetW, targetH);
+          targetW = Math.max(1, Math.round(targetW * scale));
+          targetH = Math.max(1, Math.round(targetH * scale));
+        }
+
+        canvas.width = targetW;
+        canvas.height = targetH;
+        const ctx = canvas.getContext('2d', { alpha: false });
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, targetW, targetH);
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(bitmap, 0, 0, targetW, targetH);
+
+        const outBytes = await canvasToJpegBytes(canvas, quality);
+        if (!outBytes) return null;
+        return { bytes: outBytes, width: targetW, height: targetH };
+      } catch {
+        return null;
+      } finally {
+        if (bitmap) bitmap.close();
+        canvas.width = 0;
+        canvas.height = 0;
+      }
+    }
+
+    async function reencodeFlateImageToJpeg(streamBytes, width, height, channels, isFlate, decodeParmsStr, quality, maxDim) {
+      const srcCanvas = document.createElement('canvas');
+      const dstCanvas = document.createElement('canvas');
+      try {
+        let pixels = isFlate ? await inflateZlib(streamBytes) : streamBytes;
+        if (decodeParmsStr) {
+          const dp = parseTopLevelDict(decodeParmsStr);
+          const predictor = parseInt(dp.get('/Predictor')?.value || '1', 10);
+          if (predictor >= 10) {
+            const cols = parseInt(dp.get('/Columns')?.value || String(width), 10);
+            const colors = parseInt(dp.get('/Colors')?.value || String(channels), 10);
+            pixels = decodePngPredictor(pixels, cols, colors, 8);
+          }
+        }
+        const expected = width * height * channels;
+        if (pixels.length < expected) return null;
+
+        srcCanvas.width = width;
+        srcCanvas.height = height;
+        const srcCtx = srcCanvas.getContext('2d');
+        const imgData = srcCtx.createImageData(width, height);
+        const dst = imgData.data;
+
+        if (channels === 3) {
+          for (let i = 0, j = 0; i < expected; i += 3, j += 4) {
+            dst[j] = pixels[i];
+            dst[j + 1] = pixels[i + 1];
+            dst[j + 2] = pixels[i + 2];
+            dst[j + 3] = 255;
+          }
+        } else if (channels === 1) {
+          for (let i = 0, j = 0; i < expected; i++, j += 4) {
+            const g = pixels[i];
+            dst[j] = g;
+            dst[j + 1] = g;
+            dst[j + 2] = g;
+            dst[j + 3] = 255;
+          }
+        }
+        srcCtx.putImageData(imgData, 0, 0);
+
+        let targetW = width;
+        let targetH = height;
+        if (maxDim > 0 && (targetW > maxDim || targetH > maxDim)) {
+          const scale = maxDim / Math.max(targetW, targetH);
+          targetW = Math.max(1, Math.round(targetW * scale));
+          targetH = Math.max(1, Math.round(targetH * scale));
+        }
+
+        let outCanvas = srcCanvas;
+        if (targetW !== width || targetH !== height) {
+          dstCanvas.width = targetW;
+          dstCanvas.height = targetH;
+          const dstCtx = dstCanvas.getContext('2d', { alpha: false });
+          dstCtx.imageSmoothingEnabled = true;
+          dstCtx.imageSmoothingQuality = 'high';
+          dstCtx.drawImage(srcCanvas, 0, 0, targetW, targetH);
+          outCanvas = dstCanvas;
+        }
+
+        const outBytes = await canvasToJpegBytes(outCanvas, quality);
+        if (!outBytes) return null;
+        return { bytes: outBytes, width: targetW, height: targetH };
+      } catch {
+        return null;
+      } finally {
+        srcCanvas.width = 0;
+        srcCanvas.height = 0;
+        dstCanvas.width = 0;
+        dstCanvas.height = 0;
+      }
+    }
+
+    // =========================================================================
+    // 5. UI CONTROLLER
+    // =========================================================================
+    const el = {
+      errorBanner: document.getElementById('errorBanner'),
+      errorTitle: document.getElementById('errorTitle'),
+      errorMessage: document.getElementById('errorMessage'),
+      dismissErrorBtn: document.getElementById('dismissErrorBtn'),
+
+      uploadSection: document.getElementById('uploadSection'),
+      dropZone: document.getElementById('dropZone'),
+      fileInput: document.getElementById('fileInput'),
+      uploadBtn: document.getElementById('uploadBtn'),
+
+      analyzingSection: document.getElementById('analyzingSection'),
+      analyzingFileName: document.getElementById('analyzingFileName'),
+
+      configSection: document.getElementById('configSection'),
+      fileNameDisplay: document.getElementById('fileNameDisplay'),
+      fileSizeDisplay: document.getElementById('fileSizeDisplay'),
+      fileMetaDisplay: document.getElementById('fileMetaDisplay'),
+      changeFileBtn: document.getElementById('changeFileBtn'),
+      modeNormalCard: document.getElementById('modeNormalCard'),
+      modeStrongCard: document.getElementById('modeStrongCard'),
+      estNormalSize: document.getElementById('estNormalSize'),
+      estNormalPct: document.getElementById('estNormalPct'),
+      estStrongSize: document.getElementById('estStrongSize'),
+      estStrongPct: document.getElementById('estStrongPct'),
+      compressBtn: document.getElementById('compressBtn'),
+      compressBtnText: document.getElementById('compressBtnText'),
+
+      progressSection: document.getElementById('progressSection'),
+      progressStatus: document.getElementById('progressStatus'),
+      progressPercent: document.getElementById('progressPercent'),
+      progressBar: document.getElementById('progressBar'),
+      cancelBtn: document.getElementById('cancelBtn'),
+
+      resultSection: document.getElementById('resultSection'),
+      resultFileName: document.getElementById('resultFileName'),
+      resultSavingsBadge: document.getElementById('resultSavingsBadge'),
+      resultOriginalSize: document.getElementById('resultOriginalSize'),
+      resultCompressedSize: document.getElementById('resultCompressedSize'),
+      resultSavedBytes: document.getElementById('resultSavedBytes'),
+      resultRatioLabel: document.getElementById('resultRatioLabel'),
+      resultBarAfter: document.getElementById('resultBarAfter'),
+      resultTechSummary: document.getElementById('resultTechSummary'),
+      downloadBtn: document.getElementById('downloadBtn'),
+      tryOtherModeBtn: document.getElementById('tryOtherModeBtn'),
+      compressAnotherBtn: document.getElementById('compressAnotherBtn')
+    };
+
+    let state = {
+      file: null,
+      engine: null,
+      analysis: null,
+      selectedMode: 'normal',
+      cancelled: false,
+      resultBlob: null,
+      resultUrl: null,
+      outputFileName: ''
+    };
+
+    function showSection(name) {
+      el.uploadSection.classList.toggle('hidden', name !== 'upload');
+      el.analyzingSection.classList.toggle('hidden', name !== 'analyzing');
+      el.configSection.classList.toggle('hidden', name !== 'config');
+      el.progressSection.classList.toggle('hidden', name !== 'progress');
+      el.resultSection.classList.toggle('hidden', name !== 'result');
+    }
+
+    function showError(title, message) {
+      el.errorTitle.textContent = title;
+      el.errorMessage.textContent = message;
+      el.errorBanner.classList.remove('hidden');
+    }
+
+    function hideError() {
+      el.errorBanner.classList.add('hidden');
+    }
+
+    function revokeResultUrl() {
+      if (state.resultUrl) {
+        URL.revokeObjectURL(state.resultUrl);
+        state.resultUrl = null;
+      }
+    }
+
+    function selectMode(mode) {
+      state.selectedMode = mode;
+      const cards = [el.modeNormalCard, el.modeStrongCard];
+      for (const card of cards) {
+        const isSel = card.dataset.mode === mode;
+        card.dataset.selected = String(isSel);
+        card.setAttribute('aria-checked', String(isSel));
+        const dot = card.querySelector('.mode-dot');
+        const ring = dot.parentElement;
+        dot.classList.toggle('hidden', !isSel);
+        ring.style.borderColor = isSel ? 'var(--primary)' : 'var(--border)';
+      }
+      el.compressBtnText.textContent = mode === 'normal'
+        ? 'Kompres PDF (Mode Normal)'
+        : 'Kompres PDF (Mode Strong)';
+    }
+
+    async function handleFile(file) {
+      hideError();
+      revokeResultUrl();
+
+      if (!file) return;
+      const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+      if (!isPdf) {
+        showError('Format file tidak didukung', 'Silakan pilih file berformat PDF (.pdf).');
+        return;
+      }
+
+      state.file = file;
+      el.analyzingFileName.textContent = `${file.name} (${formatBytes(file.size)})`;
+      showSection('analyzing');
+
+      try {
+        await yieldToUI();
+        const buffer = await file.arrayBuffer();
+        const u8 = new Uint8Array(buffer);
+        const engine = new RealPdfEngine(u8);
+        await engine.parse();
+        const analysis = await engine.analyze();
+
+        state.engine = engine;
+        state.analysis = analysis;
+
+        // Populate File Info
+        el.fileNameDisplay.textContent = file.name;
+        el.fileNameDisplay.title = file.name;
+        el.fileSizeDisplay.textContent = formatBytes(file.size);
+
+        const metaParts = [`${analysis.pageCount} halaman`];
+        if (analysis.totalImages > 0) metaParts.push(`${analysis.totalImages} gambar terdeteksi`);
+        else metaParts.push('Dokumen teks/vektor');
+        el.fileMetaDisplay.textContent = metaParts.join(' · ');
+
+        // Populate Estimates
+        const normPct = Math.max(0, Math.round((1 - analysis.estNormal / analysis.originalSize) * 100));
+        const strPct = Math.max(0, Math.round((1 - analysis.estStrong / analysis.originalSize) * 100));
+
+        el.estNormalSize.textContent = `~${formatBytes(analysis.estNormal)}`;
+        el.estNormalPct.textContent = normPct > 0 ? `(-${normPct}%)` : '(optimal)';
+        el.estStrongSize.textContent = `~${formatBytes(analysis.estStrong)}`;
+        el.estStrongPct.textContent = strPct > 0 ? `(-${strPct}%)` : '(optimal)';
+
+        selectMode('normal');
+        showSection('config');
+      } catch (err) {
+        state.file = null;
+        state.engine = null;
+        state.analysis = null;
+        showSection('upload');
+        showError('Tidak dapat membaca PDF', err.message || 'Terjadi kesalahan saat menganalisis file PDF.');
+      }
+    }
+
+    async function startCompression() {
+      if (!state.engine || !state.file) return;
+      hideError();
+      revokeResultUrl();
+      state.cancelled = false;
+
+      el.progressBar.style.width = '2%';
+      el.progressPercent.textContent = '2%';
+      el.progressStatus.textContent = 'Memulai proses kompresi...';
+      showSection('progress');
+
+      try {
+        const res = await state.engine.compress(
+          state.selectedMode,
+          (pct, statusText) => {
+            el.progressBar.style.width = `${pct}%`;
+            el.progressPercent.textContent = `${pct}%`;
+            el.progressStatus.textContent = statusText;
+          },
+          () => state.cancelled
+        );
+
+        // If compressed output happened to be slightly larger than original (already ultra-compressed PDF),
+        // fall back to original bytes so user never gets a bigger file!
+        let finalBlob = res.blob;
+        let finalSize = res.compressedSize;
+        let usedOriginalFallback = false;
+
+        if (finalSize >= res.originalSize) {
+          finalBlob = new Blob([state.engine.u8], { type: 'application/pdf' });
+          finalSize = res.originalSize;
+          usedOriginalFallback = true;
+        }
+
+        const savedBytes = Math.max(0, res.originalSize - finalSize);
+        const savedPct = res.originalSize > 0 ? ((savedBytes / res.originalSize) * 100) : 0;
+
+        const baseName = state.file.name.replace(/\.pdf$/i, '');
+        state.outputFileName = `${baseName}_compressed_${state.selectedMode}.pdf`;
+        state.resultBlob = finalBlob;
+        state.resultUrl = URL.createObjectURL(finalBlob);
+
+        el.resultFileName.textContent = state.outputFileName;
+        el.resultOriginalSize.textContent = formatBytes(res.originalSize);
+        el.resultCompressedSize.textContent = formatBytes(finalSize);
+        el.resultSavedBytes.textContent = savedBytes > 0 ? `-${formatBytes(savedBytes)}` : '0 B';
+        el.resultSavingsBadge.textContent = savedPct > 0
+          ? `Hemat ${savedPct.toFixed(1)}%`
+          : 'Sudah Optimal (0%)';
+
+        const exactRatioPct = Math.min(100, (finalSize / Math.max(1, res.originalSize)) * 100);
+        const afterWidthPct = Math.max(4, Math.round(exactRatioPct));
+        el.resultBarAfter.style.width = `${afterWidthPct}%`;
+        el.resultRatioLabel.textContent = `${exactRatioPct < 10 ? exactRatioPct.toFixed(1) : Math.round(exactRatioPct)}% dari ukuran awal`;
+
+        const techParts = [`Mode ${state.selectedMode === 'normal' ? 'Normal' : 'Strong'}`];
+        if (usedOriginalFallback) {
+          techParts.push('Dokumen sudah terkompresi maksimal (file asli dipertahankan)');
+        } else {
+          if (res.stats.imagesCompressed > 0) techParts.push(`${res.stats.imagesCompressed} gambar dikompresi`);
+          if (res.stats.streamsCompressed > 0) techParts.push(`${res.stats.streamsCompressed} stream dikompresi`);
+          if (res.stats.objectsPruned > 0) techParts.push(`${res.stats.objectsPruned} objek berlebih dihapus`);
+        }
+        techParts.push(`${(res.elapsedMs / 1000).toFixed(2)} dtk`);
+        el.resultTechSummary.textContent = techParts.join(' · ');
+
+        const otherModeLabel = state.selectedMode === 'normal' ? 'Strong' : 'Normal';
+        el.tryOtherModeBtn.textContent = `Coba Mode ${otherModeLabel}`;
+
+        showSection('result');
+      } catch (err) {
+        if (err && err.message === 'CANCELLED') {
+          showSection('config');
+        } else {
+          showSection('config');
+          showError('Kompresi gagal', err.message || 'Terjadi kesalahan saat mengompresi PDF.');
+        }
+      }
+    }
+
+    function triggerDownload() {
+      if (!state.resultUrl) return;
+      const a = document.createElement('a');
+      a.href = state.resultUrl;
+      a.download = state.outputFileName || 'compressed.pdf';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    function resetToUpload() {
+      hideError();
+      revokeResultUrl();
+      state.file = null;
+      state.engine = null;
+      state.analysis = null;
+      state.resultBlob = null;
+      el.fileInput.value = '';
+      showSection('upload');
+    }
+
+    // Event Listeners
+    el.dismissErrorBtn.addEventListener('click', hideError);
+
+    el.uploadBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      el.fileInput.click();
+    });
+
+    el.dropZone.addEventListener('click', () => el.fileInput.click());
+    el.dropZone.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        el.fileInput.click();
+      }
+    });
+
+    el.fileInput.addEventListener('change', (e) => {
+      if (e.target.files && e.target.files[0]) {
+        handleFile(e.target.files[0]);
+      }
+    });
+
+    ['dragenter', 'dragover'].forEach((evt) => {
+      el.dropZone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        el.dropZone.classList.add('dropzone-active');
+      });
+    });
+
+    ['dragleave', 'drop'].forEach((evt) => {
+      el.dropZone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        el.dropZone.classList.remove('dropzone-active');
+      });
+    });
+
+    el.dropZone.addEventListener('drop', (e) => {
+      const files = e.dataTransfer?.files;
+      if (files && files[0]) {
+        handleFile(files[0]);
+      }
+    });
+
+    el.modeNormalCard.addEventListener('click', () => selectMode('normal'));
+    el.modeStrongCard.addEventListener('click', () => selectMode('strong'));
+    el.compressBtn.addEventListener('click', startCompression);
+    el.changeFileBtn.addEventListener('click', resetToUpload);
+    el.cancelBtn.addEventListener('click', () => { state.cancelled = true; });
+    el.downloadBtn.addEventListener('click', triggerDownload);
+    el.tryOtherModeBtn.addEventListener('click', () => {
+      selectMode(state.selectedMode === 'normal' ? 'strong' : 'normal');
+      showSection('config');
+    });
+    el.compressAnotherBtn.addEventListener('click', resetToUpload);
+
+    // Expose engine for automated verification
+    window.__pdfCompressor = { RealPdfEngine };
+  })();
+  </script>
+</body>
+</html>
